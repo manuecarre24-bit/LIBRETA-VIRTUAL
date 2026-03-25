@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crear cuenta — LIBRETA VIRTUAL</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+
+  <!-- FONDO DECORATIVO -->
+  <div class="bg-glow bg-glow--violet"></div>
+  <div class="bg-glow bg-glow--gold"></div>
+
+  <!-- CONTENEDOR CENTRAL -->
+  <main class="auth-wrapper">
+
+    <!-- MARCA -->
+    <div class="auth-brand">✦ LIBRETA VIRTUAL</div>
+
+    <!-- TARJETA REGISTRO -->
+    <div class="auth-card">
+
+      <!-- Encabezado -->
+      <h1 class="auth-title">Crea tu cuenta</h1>
+      <p class="auth-sub">Es gratis, rápido y seguro</p>
+
+      <!-- Línea decorativa -->
+      <div class="deco-line"></div>
+
+      <!-- Formulario -->
+      <div class="auth-form" id="registerForm">
+
+        <!-- Fila nombre + apellido -->
+        <div class="field-row">
+          <div class="field-group">
+            <label class="field-label" for="firstName">Nombre</label>
+            <input class="field-input" type="text" id="firstName" placeholder="Manuel" autocomplete="given-name">
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="lastName">Apellido</label>
+            <input class="field-input" type="text" id="lastName" placeholder="García" autocomplete="family-name">
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="regEmail">Correo electrónico</label>
+          <input class="field-input" type="email" id="regEmail" placeholder="tu@correo.com" autocomplete="email">
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="regPassword">Contraseña</label>
+          <div class="input-wrap">
+            <input class="field-input" type="password" id="regPassword" placeholder="Mínimo 8 caracteres"
+              autocomplete="new-password" oninput="checkStrength(this.value)">
+            <button class="toggle-pass" type="button" onclick="togglePass('regPassword', this)" aria-label="Mostrar contraseña">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+          <!-- Barra de seguridad -->
+          <div class="strength-bar">
+            <div class="strength-seg" id="s1"></div>
+            <div class="strength-seg" id="s2"></div>
+            <div class="strength-seg" id="s3"></div>
+            <div class="strength-seg" id="s4"></div>
+          </div>
+          <span class="strength-label" id="strengthLabel"></span>
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="confirmPassword">Confirmar contraseña</label>
+          <div class="input-wrap">
+            <input class="field-input" type="password" id="confirmPassword" placeholder="Repite tu contraseña"
+              autocomplete="new-password">
+            <button class="toggle-pass" type="button" onclick="togglePass('confirmPassword', this)" aria-label="Mostrar contraseña">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Checkbox términos -->
+        <label class="check-row">
+          <input type="checkbox" id="terms" class="check-input">
+          <span class="check-custom"></span>
+          <span class="check-text">
+            Acepto los <a href="#">términos y condiciones</a> y la <a href="#">política de privacidad</a>
+          </span>
+        </label>
+
+        <!-- Mensaje de error -->
+        <div class="auth-error" id="registerError"></div>
+
+        <!-- Botón principal -->
+        <button class="btn-primary" onclick="handleRegister()">Crear cuenta</button>
+
+      </div>
+
+      <p class="auth-footer">¿Ya tienes cuenta? <a href="login.html">Inicia sesión</a></p>
+
+    </div>
+    <!-- fin auth-card -->
+
+  </main>
+
+  <script src="auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LIBRETA VIRTUAL</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <div class="topbar-brand">✦LIBRETA VIRTUAL</div>
+    <div class="topbar-right">
+      <span class="topbar-user" id="topbarUser"></span>
+      <span class="topbar-meta" id="totalCount">0 notas</span>
+      <button class="btn-logout" onclick="confirmLogout()" title="Cerrar sesión">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+          <polyline points="16 17 21 12 16 7"/>
+          <line x1="21" y1="12" x2="9" y2="12"/>
+        </svg>
+        Salir
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL CONFIRMAR LOGOUT -->
+  <div class="modal-overlay" id="logoutModal">
+    <div class="modal-box">
+      <div class="modal-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+          <polyline points="16 17 21 12 16 7"/>
+          <line x1="21" y1="12" x2="9" y2="12"/>
+        </svg>
+      </div>
+      <h2 class="modal-title">¿Cerrar sesión?</h2>
+      <p class="modal-sub">Volverás a la pantalla de inicio de sesión.</p>
+      <div class="modal-actions">
+        <button class="modal-btn-cancel" onclick="closeModal()">Cancelar</button>
+        <button class="modal-btn-confirm" onclick="doLogout()">Sí, salir</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="layout">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+      <div class="sidebar-header">
+        <input class="search-box" id="searchBox" placeholder="Buscar notas..." oninput="filterNotes()">
+        <button class="btn-new" onclick="newNote()">+ Nueva nota</button>
+      </div>
+      <div class="notes-list" id="notesList"></div>
+    </div>
+
+    <!-- EDITOR -->
+    <div class="editor" id="editorPanel">
+
+      <div class="empty-state" id="emptyState">
+        <div class="empty-glyph">✦</div>
+        <div class="empty-title">Selecciona una nota</div>
+        <div class="empty-sub">o crea una nueva con el botón de arriba</div>
+      </div>
+
+      <div id="editorContent" style="display:none; flex-direction:column; flex:1; overflow:hidden;">
+
+        <div class="editor-toolbar">
+          <input class="title-input" id="titleInput" placeholder="Título de la nota..." oninput="onEdit()">
+          <button class="btn-save" onclick="saveNote()">Guardar</button>
+          <button class="btn-del" onclick="deleteNote()">Eliminar</button>
+        </div>
+
+        <div class="tag-strip" id="tagStrip">
+          <button class="tag-btn" data-tag="personal"     data-color="violet" onclick="toggleTag(this)">Personal</button>
+          <button class="tag-btn" data-tag="trabajo"      data-color="violet" onclick="toggleTag(this)">Trabajo</button>
+          <button class="tag-btn" data-tag="ideas"        data-color="gold"   onclick="toggleTag(this)">Ideas</button>
+          <button class="tag-btn" data-tag="urgente"      data-color="gold"   onclick="toggleTag(this)">Urgente</button>
+          <button class="tag-btn" data-tag="programacion" data-color="violet" onclick="toggleTag(this)">Programación</button>
+        </div>
+
+        <div class="content-area">
+          <div class="deco-line"></div>
+          <textarea class="content-input" id="contentInput" placeholder="Escribe tu nota aquí..." oninput="onEdit()"></textarea>
+        </div>
+
+        <div class="statusbar">
+          <div class="status-left">
+            <div class="stat">Palabras: <span id="wordCount">0</span></div>
+            <div class="stat">Caracteres: <span id="charCount">0</span></div>
+          </div>
+          <div class="stat" id="savedStatus">Sin guardar</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="auth.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

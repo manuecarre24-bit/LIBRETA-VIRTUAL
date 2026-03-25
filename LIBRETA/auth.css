@@ -1,0 +1,423 @@
+/* =============================================
+   LIBRETA DE MANUEL — auth.css
+   Estilos para login.html y registro.html
+   Paleta: Dark + Violeta + Dorado
+   ============================================= */
+
+/* ── VARIABLES (mismas que styles.css) ── */
+:root {
+  --bg-base:       #0d0b12;
+  --bg-surface:    #13101d;
+  --bg-card:       #1a1628;
+  --bg-hover:      #221b36;
+
+  --violet-light:  #c4b5fd;
+  --violet-mid:    #7c3aed;
+  --violet-dark:   #4c1d95;
+  --violet-glow:   rgba(124, 58, 237, 0.18);
+
+  --gold-light:    #fde68a;
+  --gold-mid:      #f59e0b;
+  --gold-dark:     #92400e;
+  --gold-glow:     rgba(245, 158, 11, 0.15);
+
+  --text-primary:   #f0eaff;
+  --text-secondary: #a89bc2;
+  --text-muted:     #5c5070;
+
+  --border:        rgba(196, 181, 253, 0.10);
+  --border-hover:  rgba(196, 181, 253, 0.25);
+
+  --danger: #e74c3c;
+  --success: #2ecc71;
+}
+
+/* ── RESET ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ── BODY ── */
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg-base);
+  color: var(--text-primary);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* =============================================
+   FONDO DECORATIVO (brillos difusos)
+   ============================================= */
+.bg-glow {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.12;
+  pointer-events: none;
+  z-index: 0;
+}
+.bg-glow--violet {
+  width: 400px;
+  height: 400px;
+  background: var(--violet-mid);
+  top: -80px;
+  left: -80px;
+}
+.bg-glow--gold {
+  width: 300px;
+  height: 300px;
+  background: var(--gold-mid);
+  bottom: -60px;
+  right: -60px;
+}
+
+/* =============================================
+   WRAPPER CENTRAL
+   ============================================= */
+.auth-wrapper {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 420px;
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+/* =============================================
+   MARCA
+   ============================================= */
+.auth-brand {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  background: linear-gradient(90deg, var(--violet-light), var(--gold-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* =============================================
+   TARJETA
+   ============================================= */
+.auth-card {
+  width: 100%;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 32px 28px 24px;
+}
+
+/* ── Avatar (solo en login) ── */
+.auth-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--violet-dark), var(--violet-mid));
+  border: 2px solid rgba(245, 158, 11, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px;
+  color: var(--violet-light);
+  margin: 0 auto 20px;
+}
+
+/* ── Encabezado ── */
+.auth-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-align: center;
+  margin-bottom: 4px;
+}
+
+.auth-sub {
+  font-size: 13px;
+  color: var(--text-muted);
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/* ── Línea decorativa violeta-dorado ── */
+.deco-line {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--violet-mid), var(--gold-mid), transparent);
+  opacity: 0.4;
+  margin-bottom: 24px;
+}
+
+/* =============================================
+   CAMPOS
+   ============================================= */
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.field-group {
+  margin-bottom: 14px;
+}
+
+/* Fila de dos campos (nombre + apellido) */
+.field-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.field-row .field-group {
+  flex: 1;
+  margin-bottom: 0;
+}
+
+.field-label {
+  display: block;
+  font-size: 11px;
+  color: var(--text-secondary);
+  letter-spacing: 0.05em;
+  margin-bottom: 6px;
+}
+
+.field-input {
+  width: 100%;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 13px;
+  font-size: 13px;
+  color: var(--text-primary);
+  font-family: 'DM Sans', sans-serif;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.field-input::placeholder { color: var(--text-muted); }
+.field-input:focus         { border-color: var(--violet-mid); }
+.field-input.error         { border-color: var(--danger); }
+.field-input.ok            { border-color: var(--success); }
+
+/* Contenedor input + botón ojo */
+.input-wrap {
+  position: relative;
+}
+.input-wrap .field-input {
+  padding-right: 40px;
+}
+.toggle-pass {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  padding: 0;
+  transition: color 0.2s;
+}
+.toggle-pass:hover { color: var(--violet-light); }
+
+/* ── Enlace olvidé contraseña ── */
+.forgot-link {
+  display: block;
+  text-align: right;
+  font-size: 11px;
+  color: var(--text-muted);
+  text-decoration: none;
+  margin-top: -8px;
+  margin-bottom: 18px;
+  transition: color 0.2s;
+}
+.forgot-link:hover { color: var(--violet-light); }
+
+/* =============================================
+   BARRA DE SEGURIDAD
+   ============================================= */
+.strength-bar {
+  display: flex;
+  gap: 4px;
+  margin-top: 8px;
+  margin-bottom: 4px;
+}
+
+.strength-seg {
+  flex: 1;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--bg-hover);
+  transition: background 0.3s;
+}
+
+/* Niveles de color */
+.strength-seg.weak   { background: var(--danger); }
+.strength-seg.fair   { background: var(--gold-mid); }
+.strength-seg.good   { background: var(--violet-mid); }
+.strength-seg.strong { background: var(--success); }
+
+.strength-label {
+  font-size: 10px;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+}
+
+/* =============================================
+   CHECKBOX TÉRMINOS
+   ============================================= */
+.check-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+  margin-bottom: 16px;
+}
+
+.check-input {
+  display: none;
+}
+
+.check-custom {
+  width: 16px;
+  height: 16px;
+  min-width: 16px;
+  border: 1px solid var(--border-hover);
+  border-radius: 4px;
+  background: var(--bg-card);
+  margin-top: 1px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.check-input:checked + .check-custom {
+  background: var(--violet-mid);
+  border-color: var(--violet-mid);
+}
+
+.check-input:checked + .check-custom::after {
+  content: '';
+  width: 8px;
+  height: 5px;
+  border-left: 2px solid #fff;
+  border-bottom: 2px solid #fff;
+  transform: rotate(-45deg) translateY(-1px);
+  display: block;
+}
+
+.check-text {
+  font-size: 12px;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+.check-text a {
+  color: var(--violet-light);
+  text-decoration: none;
+}
+.check-text a:hover { text-decoration: underline; }
+
+/* =============================================
+   MENSAJES DE ERROR
+   ============================================= */
+.auth-error {
+  font-size: 12px;
+  color: var(--danger);
+  min-height: 16px;
+  margin-bottom: 8px;
+  text-align: center;
+  display: none;
+}
+.auth-error.visible { display: block; }
+
+/* =============================================
+   BOTONES
+   ============================================= */
+.btn-primary {
+  width: 100%;
+  padding: 11px;
+  background: linear-gradient(135deg, var(--violet-dark), var(--violet-mid));
+  border: none;
+  border-radius: 8px;
+  color: var(--violet-light);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  letter-spacing: 0.03em;
+  transition: opacity 0.2s, transform 0.15s;
+}
+.btn-primary:hover  { opacity: 0.9; transform: translateY(-1px); }
+.btn-primary:active { transform: translateY(0); }
+
+.btn-secondary {
+  width: 100%;
+  padding: 10px;
+  background: transparent;
+  border: 1px solid var(--gold-mid);
+  border-radius: 8px;
+  color: var(--gold-light);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  letter-spacing: 0.03em;
+  transition: background 0.2s, transform 0.15s;
+}
+.btn-secondary:hover  { background: var(--gold-glow); transform: translateY(-1px); }
+.btn-secondary:active { transform: translateY(0); }
+
+/* ── Divisor con texto ── */
+.auth-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 14px 0;
+}
+.auth-divider::before,
+.auth-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+.auth-divider span {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* =============================================
+   PIE DE TARJETA
+   ============================================= */
+.auth-footer {
+  font-size: 12px;
+  color: var(--text-muted);
+  text-align: center;
+  margin-top: 20px;
+}
+.auth-footer a {
+  color: var(--violet-light);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.auth-footer a:hover { color: var(--gold-light); }
+
+/* =============================================
+   RESPONSIVE
+   ============================================= */
+@media (max-width: 480px) {
+  .auth-card { padding: 24px 18px 20px; }
+  .field-row { flex-direction: column; gap: 0; }
+  .field-row .field-group { margin-bottom: 14px; }
+}
